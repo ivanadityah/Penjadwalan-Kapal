@@ -16,17 +16,14 @@
 // ============================================================
 require __DIR__ . '/config/database.php';
 
-// Filter kapal dari URL (0 = semua kapal)
 $filterId = (int) ($_GET['id_kapal'] ?? 0);
 
-// 2. Dropdown filter: semua kapal
 $daftarKapal = [];
 $hasil = mysqli_query($koneksi, 'SELECT id_kapal, kode_kapal, nama_kapal FROM kapal ORDER BY nama_kapal');
 while ($hasil && $b = mysqli_fetch_assoc($hasil)) {
     $daftarKapal[] = $b;
 }
 
-// 3. SELECT jadwal + JOIN kapal, difilter bila kapal dipilih (prepared statement)
 $stmt = mysqli_prepare(
     $koneksi,
     'SELECT j.id_jadwal, k.nama_kapal, j.tanggal, j.asal, j.tujuan,
