@@ -46,7 +46,6 @@ while ($b = mysqli_fetch_assoc($hasil)) {
 }
 mysqli_stmt_close($stmt);
 
-// 4. Total pendapatan: SUM(harga) dengan filter yang sama
 $stmt = mysqli_prepare(
     $koneksi,
     'SELECT COALESCE(SUM(harga), 0) AS total FROM jadwal WHERE (? = 0 OR id_kapal = ?)'
@@ -56,7 +55,6 @@ mysqli_stmt_execute($stmt);
 $total = (float) mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
 mysqli_stmt_close($stmt);
 
-// Nama kapal terpilih (untuk judul laporan)
 $namaFilter = 'Semua Kapal';
 foreach ($daftarKapal as $k) {
     if ((int) $k['id_kapal'] === $filterId) {
@@ -71,11 +69,9 @@ require __DIR__ . '/partials/header.php';
 
 <div class="d-print-none d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <h1 class="h3 mb-0">Laporan Jadwal</h1>
-  <!-- 5. Tombol cetak -->
   <button class="btn btn-outline-primary" type="button" onclick="window.print()">Cetak</button>
 </div>
 
-<!-- Filter kapal -->
 <div class="card mb-4 d-print-none">
   <div class="card-body">
     <form method="get" action="laporan_jadwal.php" class="row g-2 align-items-end">
@@ -98,7 +94,6 @@ require __DIR__ . '/partials/header.php';
   </div>
 </div>
 
-<!-- Judul laporan (ikut tercetak) -->
 <div class="mb-3">
   <h2 class="h5 mb-1">Laporan Jadwal Keberangkatan Kapal</h2>
   <div class="text-secondary small">
@@ -106,7 +101,6 @@ require __DIR__ . '/partials/header.php';
   </div>
 </div>
 
-<!-- Tabel laporan -->
 <div class="card">
   <div class="table-responsive">
     <table class="table table-hover mb-0">
