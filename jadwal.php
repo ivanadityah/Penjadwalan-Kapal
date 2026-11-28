@@ -15,4 +15,17 @@
 //
 // Contoh pola: lihat contoh.php (bagian daftar dengan JOIN).
 // ============================================================
+require __DIR__ . '/config/database.php';
 ?>
+
+$hasil = mysqli_query(
+        $koneksi,
+        'SELECT k.nama_kapal, j.tanggal, j.asal, j.tujuan, j.jam_berangkat, j.jam_tiba, j.harga, j.status
+        FROM jadwal j
+        JOIN kapal k ON j.id_kapal = k.id_kapal
+        ORDER BY j.tanggal'
+    );
+
+    if (!$hasil) {
+        $errorTabel = mysqli_error($koneksi);
+    }
